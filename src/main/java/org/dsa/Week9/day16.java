@@ -26,6 +26,10 @@ public class day16 {
         //https://leetcode.com/problems/diameter-of-binary-tree/description/
         // diameterOfBinaryTree
 
+        // Lowest common ancestor
+
+        // DFS explain
+
     }
     /*
     int diameter = 0;
