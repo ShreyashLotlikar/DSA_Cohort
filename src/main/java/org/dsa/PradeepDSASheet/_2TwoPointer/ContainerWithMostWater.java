@@ -5,8 +5,27 @@ public class ContainerWithMostWater {
 
         int []height = {1,8,6,2,5,4,8,3,7};
         System.out.println(maxArea(height));
+
+        int []height1 = {1,8,6,2,5,4,8,3,7};
+        System.out.println(maxAreaSimple(height1));
     }
-    public static int maxArea(int[] height) {
+    public static int maxAreaSimple(int[] height) {
+        int left = 0, right = height.length-1;
+        int maxArea = 0;
+        while (left < right) {
+            int h = Math.min(height[left], height[right]);
+            int width = right - left;
+            int area = h * width;
+            maxArea = Math.max(area, maxArea);
+
+            if (height[left] < height[right])
+                left++;
+            else
+                right--;
+        }
+        return maxArea;
+    }
+        public static int maxArea(int[] height) {
 
         int i = 0, j = height.length - 1;
         int area = 0;
