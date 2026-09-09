@@ -8,27 +8,20 @@ public class SmallestSubarrayWithSumGreaterThanX {
     }
     public static int smallestSubWithSum(int x, int[] arr) {
         int windowStart = 0;
-        int windowEnd = 0;
         int sum = 0;
         int minLen = Integer.MAX_VALUE;
-        int len = 0;
         int n = arr.length;
-        while (windowEnd < n) {
-            sum += arr[windowEnd];
-            if (sum > x) {
-                //Shrinking phase
-                while (windowStart < windowEnd && sum > x) {
-                    sum -= arr[windowStart];
-                    windowStart++;
-                    if (sum > x) {
-                        len = windowEnd - windowStart + 1;
-                        minLen = Math.min(minLen,len);
-                    }
 
-                }
+        for (int windowEnd = 0; windowEnd < n; windowEnd++) {
+            sum += arr[windowEnd];
+
+            while (windowStart <= windowEnd && sum > x) {
+                minLen = Math.min(minLen, windowEnd - windowStart + 1); // record BEFORE removing
+                sum -= arr[windowStart];
+                windowStart++;
             }
-            windowEnd++;
         }
-        return (minLen==Integer.MAX_VALUE)?0:minLen;
+
+        return (minLen == Integer.MAX_VALUE) ? 0 : minLen;
     }
 }
